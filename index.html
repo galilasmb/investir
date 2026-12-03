@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Imóvel × Investimento — Simulador patrimonial</title>
+<style>
+:root{--bg:#090e1b;--panel:#111a2d;--panel2:#16223a;--line:#263550;--text:#eef4ff;--muted:#9eacc5;--cyan:#69e0d0;--blue:#8da9ff;--gold:#ffc978;--red:#ff8e9d;--green:#7ee0a5;--shadow:0 24px 70px #0006}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% -10%,#243d68 0,transparent 38%),radial-gradient(ellipse at 95% 10%,#183d43 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}.shell{max-width:1440px;margin:auto;padding:30px 28px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),#8d9dff);display:grid;place-items:center;color:#07131d;font-weight:950;font-size:20px;box-shadow:0 8px 30px #69e0d044}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}.brand h1{font-size:16px;margin:2px 0 0;letter-spacing:-.02em}.top-actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#17243a;color:var(--text);border-radius:11px;padding:10px 14px;cursor:pointer;transition:.2s}.btn:hover{border-color:var(--cyan);transform:translateY(-1px)}.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#07151b;font-weight:800}.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:22px;align-items:stretch;margin-bottom:22px}.hero-copy,.hero-side{border:1px solid #344765;background:linear-gradient(135deg,#172743dd,#10192bdd);border-radius:24px;padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero-copy:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:-90px;top:-150px;background:radial-gradient(circle,#69e0d022,transparent 68%);pointer-events:none}.hero h2{font-size:clamp(28px,4vw,48px);line-height:1.05;letter-spacing:-.055em;margin:12px 0 14px;max-width:760px}.hero h2 span{color:var(--cyan)}.hero p{color:var(--muted);max-width:700px;margin:0}.hero-side{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#173b43,#12253a)}.side-label{font-size:12px;color:#b9d5d7}.side-value{font-size:clamp(28px,3vw,40px);font-weight:850;letter-spacing:-.05em;margin:6px 0}.side-note{font-size:12px;color:#b5c6d5}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #42616a;border-radius:99px;padding:6px 10px;color:#c8f5ec;font-size:11px;font-weight:750;width:max-content}.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.layout{display:grid;grid-template-columns:360px 1fr;gap:22px;align-items:start}.controls{position:sticky;top:14px;display:flex;flex-direction:column;gap:14px}.panel{background:linear-gradient(180deg,#131e32,#10192a);border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 12px 40px #0002}.panel h3{margin:0 0 15px;font-size:14px;letter-spacing:.01em}.section-kicker{font-size:10px;color:var(--cyan);letter-spacing:.16em;text-transform:uppercase;font-weight:850;margin-bottom:7px}.field{margin:0 0 14px}.field:last-child{margin-bottom:0}.field label{display:flex;justify-content:space-between;gap:8px;color:#dce6f6;font-size:12px;margin-bottom:6px}.hint{color:var(--muted);font-size:10px}.input-wrap{position:relative}.input-wrap .prefix,.input-wrap .suffix{position:absolute;top:50%;transform:translateY(-50%);color:#8293ad;font-size:12px;pointer-events:none}.prefix{left:12px}.suffix{right:12px}.field input,.field select{width:100%;background:#0b1424;border:1px solid #2a3a55;color:var(--text);border-radius:10px;padding:10px 12px;outline:none;min-width:0}.field input.money{padding-left:34px}.field input.percent,.field input.unit{padding-right:38px}.field input:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #69e0d018}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.toggleline{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #263550;color:#dce6f6;font-size:12px}.switch{appearance:none;width:38px;height:21px;background:#34435c;border-radius:30px;position:relative;cursor:pointer;transition:.2s}.switch:after{content:"";position:absolute;width:15px;height:15px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}.switch:checked{background:#2a9d8f}.switch:checked:after{left:20px}.content{min-width:0;display:flex;flex-direction:column;gap:18px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:3px 2px 0}.section-head h2{font-size:19px;letter-spacing:-.03em;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:3px 0 0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{background:linear-gradient(145deg,#17243a,#10192a);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.metric .name{color:var(--muted);font-size:11px}.metric .value{font-size:clamp(18px,2vw,25px);font-weight:850;letter-spacing:-.045em;margin:8px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.metric .foot{font-size:10px;color:#9eb0c9}.positive{color:var(--green)!important}.negative{color:var(--red)!important}.chart-panel{padding:21px}.chart-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}.chart-head h3{margin:0;font-size:15px}.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px}.legend span{display:flex;align-items:center;gap:6px}.swatch{width:8px;height:8px;border-radius:3px;background:var(--cyan)}.swatch.blue{background:var(--blue)}.chart{width:100%;height:280px;margin-top:15px;display:block;overflow:visible}.chart text{fill:#8fa0ba;font-size:10px}.chart .gridline{stroke:#293a54;stroke-dasharray:3 5}.chart .axis{stroke:#41516a}.chart .line-a{fill:none;stroke:var(--cyan);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart .line-b{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart .area-a{fill:url(#gradA);opacity:.23}.chart .area-b{fill:url(#gradB);opacity:.18}.chart .cursor{stroke:#a9bad2;stroke-dasharray:3 4}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:14px}.scenario{border:1px solid var(--line);border-radius:18px;padding:18px;background:#121d30}.scenario.buy{background:linear-gradient(145deg,#172d37,#111d2c);border-color:#31565b}.scenario.invest{background:linear-gradient(145deg,#1b2540,#111a2c);border-color:#3c4a75}.scenario-title{display:flex;align-items:center;justify-content:space-between;color:#dce7f7;font-size:13px;font-weight:800}.scenario .big{font-size:30px;letter-spacing:-.05em;font-weight:900;margin:12px 0 2px}.scenario small{color:var(--muted);font-size:11px}.minirows{margin-top:15px;border-top:1px solid #34445d;padding-top:11px;display:grid;gap:8px}.minirow{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#b8c6da}.minirow strong{color:#f1f5fc;font-weight:700;text-align:right}.report{background:linear-gradient(145deg,#16243a,#111a2b);border:1px solid #344966;border-radius:20px;padding:22px}.report h3{margin:0;font-size:17px}.report-intro{color:var(--muted);font-size:12px;margin:5px 0 17px}.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.report-item{background:#0d1728;border:1px solid #273954;border-radius:12px;padding:13px}.report-item .k{font-size:10px;color:var(--muted)}.report-item .v{font-size:17px;font-weight:800;margin-top:4px}.report-text{font-size:13px;color:#c5d1e3;line-height:1.75;margin:17px 0 0}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}.table{border-collapse:collapse;width:100%;font-size:11px;min-width:550px}.table th,.table td{padding:10px 12px;text-align:right;border-bottom:1px solid #25344d;white-space:nowrap}.table th:first-child,.table td:first-child{text-align:left}.table th{background:#17243a;color:#b9c8dd;font-weight:700}.table td{color:#d9e4f4}.table tr:last-child td{border-bottom:0}.footnote{color:#8191aa;font-size:10px;line-height:1.6}.footer{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#7587a3;font-size:10px;padding:8px 3px}.tag{font-size:10px;border:1px solid #3c526e;padding:4px 8px;border-radius:99px;color:#b7c7dc}.hide{display:none!important}
+@media(max-width:1050px){.layout{grid-template-columns:310px 1fr}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.shell{padding:18px 13px 45px}.hero{grid-template-columns:1fr}.hero-copy,.hero-side{padding:21px}.layout{grid-template-columns:1fr}.controls{position:static}.comparison{grid-template-columns:1fr}.top{align-items:flex-start}.top-actions .btn{padding:8px 10px}.metrics{gap:8px}.metric{padding:12px}.metric .value{font-size:19px}.report-grid{grid-template-columns:1fr 1fr}.chart{height:230px}}
+@media print{body{background:#fff;color:#111}.shell{max-width:none;padding:0}.top-actions,.controls,.footer .tag{display:none!important}.hero-copy,.hero-side,.panel,.metric,.scenario,.report{box-shadow:none;background:#fff;color:#111;border:1px solid #bbb;break-inside:avoid}.hero p,.side-note,.side-label,.metric .name,.metric .foot,.section-head p,.minirow,.scenario small,.report-intro,.report-text,.footnote{color:#444}.layout{display:block}.content{gap:12px}.chart-panel{break-inside:avoid}.chart text{fill:#444}.chart .gridline{stroke:#ddd}.report-item{background:#fafafa}.report-item .k{color:#555}.report-item .v{color:#111}.table th{background:#eee;color:#111}.table td{color:#111}.hero h2 span{color:#087c70}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><div class="mark">↗</div><div><div class="eyebrow">Laboratório patrimonial</div><h1>IMÓVEL × INVESTIMENTO</h1></div></div>
+    <div class="top-actions">
+      <button class="btn" id="resetBtn">↺ Restaurar valores</button>
+      <button class="btn" id="csvBtn">↓ Exportar CSV</button>
+      <button class="btn primary" id="printBtn">Gerar relatório ↗</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="pill"><i class="dot"></i> SIMULADOR INTERATIVO • 44 MESES</div>
+      <h2>Seu próximo imóvel.<br><span>Seu próximo milhão.</span><br>Qual caminho constrói mais patrimônio?</h2>
+      <p>Altere premissas, teste cenários e veja em tempo real o efeito dos juros compostos, da valorização imobiliária, das parcelas e do custo de oportunidade da entrada.</p>
+    </div>
+    <div class="hero-side">
+      <div><div class="side-label">Vantagem projetada do cenário vencedor</div><div class="side-value" id="heroWinner">—</div><div class="side-note" id="heroWinnerNote">Comparação atualizada automaticamente</div></div>
+      <div class="pill"><i class="dot"></i> Cálculo em tempo real</div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="controls">
+      <section class="panel">
+        <div class="section-kicker">01 / Aquisição</div><h3>O imóvel e o pagamento</h3>
+        <div class="field"><label>Preço do imóvel <span class="hint">R$</span></label><div class="input-wrap"><span class="prefix">R$</span><input class="money" id="price" type="number" min="0" step="1000" value="450000"></div></div>
+        <div class="two">
+          <div class="field"><label>Entrada <span class="hint">R$</span></label><div class="input-wrap"><span class="prefix">R$</span><input class="money" id="down" type="number" min="0" step="1000" value="150000"></div></div>
+          <div class="field"><label>Prazo <span class="hint">meses</span></label><div class="input-wrap"><input class="unit" id="months" type="number" min="1" max="600" step="1" value="44"><span class="suffix">meses</span></div></div>
+        </div>
+        <div class="two">
+          <div class="field"><label>Parcelas restantes <span class="hint">R$</span></label><div class="input-wrap"><span class="prefix">R$</span><input class="money" id="balance" type="number" min="0" step="1000" value="300000"></div></div>
+          <div class="field"><label>Parcela inicial <span class="hint">R$</span></label><div class="input-wrap"><span class="prefix">R$</span><input class="money" id="payment" type="number" min="0" step="100" value="6818.18"></div></div>
+        </div>
+        <div class="field"><label>Correção das parcelas <span class="hint">ao ano</span></label><div class="input-wrap"><input class="percent" id="indexRate" type="number" min="-20" max="100" step=".1" value="0"><span class="suffix">%</span></div><div class="hint">Use 0% para parcelas fixas; simule INCC/IPCA com uma taxa anual estimada.</div></div>
+        <div class="toggleline"><span>Atualizar parcela automaticamente pelo saldo ÷ prazo</span><input class="switch" id="autoPayment" type="checkbox" checked></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-kicker">02 / Alternativa financeira</div><h3>Seu investimento</h3>
+        <div class="field"><label>Capital inicial investido <span class="hint">R$</span></label><div class="input-wrap"><span class="prefix">R$</span><input class="money" id="capital" type="number" min="0" step="1000" value="150000"></div></div>
+        <div class="field"><label>Rentabilidade líquida mensal</label><div class="input-wrap"><input class="percent" id="returnRate" type="number" min="-99" max="100" step=".01" value="1.1"><span class="suffix">% a.m.</span></div><div class="hint">Informe a taxa já descontada de impostos e taxas.</div></div>
+        <div class="field"><label>Aporte mensal no cenário de investimento <span class="hint">R$</span></label><div class="input-wrap"><span class="prefix">R$</span><input class="money" id="contribution" type="number" min="0" step="100" value="6818.18"></div><div class="hint">Por padrão, igual à parcela que deixaria de pagar.</div></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-kicker">03 / Mercado imobiliário</div><h3>Valorização e custos</h3>
+        <div class="field"><label>Valorização anual estimada</label><div class="input-wrap"><input class="percent" id="appreciation" type="number" min="-50" max="100" step=".1" value="8"><span class="suffix">% a.a.</span></div></div>
+        <div class="two">
+          <div class="field"><label>Custos de compra</label><div class="input-wrap"><input class="percent" id="buyCost" type="number" min="0" max="30" step=".1" value="3"><span class="suffix">%</span></div></div>
+          <div class="field"><label>Custos de venda</label><div class="input-wrap"><input class="percent" id="sellCost" type="number" min="0" max="30" step=".1" value="5"><span class="suffix">%</span></div></div>
+        </div>
+        <div class="two">
+          <div class="field"><label>Condomínio mensal</label><div class="input-wrap"><span class="prefix">R$</span><input class="money" id="condo" type="number" min="0" step="50" value="0"></div></div>
+          <div class="field"><label>Aluguel evitado/mês</label><div class="input-wrap"><span class="prefix">R$</span><input class="money" id="rent" type="number" min="0" step="100" value="0"></div></div>
+        </div>
+        <div class="hint">Aluguel evitado é benefício econômico de morar no imóvel. Condomínio informado como custo adicional; não inclui despesas comuns que também existiriam no aluguel.</div>
+      </section>
+      <section class="panel">
+        <div class="section-kicker">04 / Preferências</div><h3>Como comparar</h3>
+        <div class="toggleline"><span>Incluir aluguel economizado no cenário de compra</span><input class="switch" id="includeRent" type="checkbox"></div>
+        <div class="toggleline"><span>Descontar custos de aquisição e venda</span><input class="switch" id="includeCosts" type="checkbox" checked></div>
+        <div class="toggleline"><span>Incluir condomínio como custo da compra</span><input class="switch" id="includeCondo" type="checkbox"></div>
+      </section>
+    </aside>
+
+    <main class="content">
+      <div class="section-head"><div><h2>Painel de decisão</h2><p>Todos os resultados reagem às premissas à esquerda.</p></div><span class="tag" id="periodTag">Horizonte: 44 meses</span></div>
+      <div class="metrics">
+        <div class="metric"><div class="name">Valor projetado do imóvel</div><div class="value" id="mProperty">—</div><div class="foot" id="mPropertyFoot">Com valorização composta</div></div>
+        <div class="metric"><div class="name">Carteira de investimentos</div><div class="value" id="mPortfolio">—</div><div class="foot">Capital inicial + aportes mensais</div></div>
+        <div class="metric"><div class="name">Custo de oportunidade da entrada</div><div class="value" id="mOpportunity">—</div><div class="foot">Rendimento que o capital inicial poderia gerar</div></div>
+        <div class="metric"><div class="name">Ponto de equilíbrio imobiliário</div><div class="value" id="mBreakEven">—</div><div class="foot">Valorização anual para igualar o CDB</div></div>
+      </div>
+
+      <section class="panel chart-panel">
+        <div class="chart-head"><div><h3>Trajetória do patrimônio</h3><div class="hint">Projeção mês a mês • valores nominais</div></div><div class="legend"><span><i class="swatch"></i> Comprar imóvel</span><span><i class="swatch blue"></i> Investir</span></div></div>
+        <svg class="chart" id="chart" viewBox="0 0 800 280" role="img" aria-label="Gráfico de evolução do patrimônio"></svg>
+      </section>
+
+      <div class="comparison">
+        <section class="scenario buy"><div class="scenario-title"><span>⌂ COMPRAR</span><span class="tag">Patrimônio imobiliário</span></div><div class="big" id="buyFinal">—</div><small id="buyCaption">Valor líquido estimado do imóvel</small><div class="minirows">
+          <div class="minirow"><span>Valor de mercado</span><strong id="buyMarket">—</strong></div>
+          <div class="minirow"><span>Custos de transação</span><strong id="buyCosts">—</strong></div>
+          <div class="minirow"><span>Aluguel economizado acumulado</span><strong id="buyRent">—</strong></div>
+          <div class="minirow"><span>Parcelas totais pagas</span><strong id="buyPayments">—</strong></div>
+          <div class="minirow"><span>Saldo devedor estimado</span><strong id="buyDebt">—</strong></div>
+        </div></section>
+        <section class="scenario invest"><div class="scenario-title"><span>◈ INVESTIR</span><span class="tag">Patrimônio financeiro</span></div><div class="big" id="investFinal">—</div><small>Saldo acumulado na carteira</small><div class="minirows">
+          <div class="minirow"><span>Capital inicial</span><strong id="investCapital">—</strong></div>
+          <div class="minirow"><span>Aportes acumulados</span><strong id="investContrib">—</strong></div>
+          <div class="minirow"><span>Rendimentos acumulados</span><strong id="investGains">—</strong></div>
+          <div class="minirow"><span>Taxa mensal líquida</span><strong id="investRate">—</strong></div>
+          <div class="minirow"><span>Valor final</span><strong id="investTotal">—</strong></div>
+        </div></section>
+      </div>
+
+      <section class="report">
+        <div class="section-kicker">Relatório automático</div><h3 id="reportTitle">O que os números estão dizendo</h3>
+        <p class="report-intro" id="reportIntro">Resumo calculado com as premissas atuais.</p>
+        <div class="report-grid">
+          <div class="report-item"><div class="k">Diferença patrimonial estimada</div><div class="v" id="rDifference">—</div></div>
+          <div class="report-item"><div class="k">Vantagem percentual</div><div class="v" id="rPercent">—</div></div>
+          <div class="report-item"><div class="k">Valorização anual de equilíbrio</div><div class="v" id="rBreak">—</div></div>
+          <div class="report-item"><div class="k">Retorno líquido mensal do CDB</div><div class="v" id="rRate">—</div></div>
+        </div>
+        <p class="report-text" id="reportText"></p>
+      </section>
+
+      <section class="panel">
+        <div class="section-head"><div><h2>Memória de cálculo</h2><p>Marcos do período para auditar a evolução dos dois cenários.</p></div><span class="tag">R$ nominais</span></div>
+        <div class="table-wrap" style="margin-top:14px"><table class="table"><thead><tr><th>Mês</th><th>Parcela estimada</th><th>Valor do imóvel</th><th>Carteira investida</th><th>Saldo devedor</th><th>Diferença</th></tr></thead><tbody id="schedule"></tbody></table></div>
+      </section>
+      <p class="footnote">Modelo simplificado para comparação patrimonial, não é uma avaliação imobiliária nem recomendação financeira. A taxa de valorização é uma hipótese, não garantia. O simulador considera aportes no fim de cada mês. Correção das parcelas é aproximada por uma taxa anual constante aplicada mensalmente ao saldo e ao valor real da amortização. Confirme contrato, INCC/IPCA, juros, impostos, custos, prazo de entrega e regras de rescisão antes de decidir. O resultado não considera inflação geral nem custo de oportunidade dos pagamentos já realizados fora dos fluxos modelados.</p>
+    </main>
+  </div>
+  <footer class="footer"><span>IMÓVEL × INVESTIMENTO · Simulador de cenários patrimoniais</span><span class="tag">Local • roda no seu navegador</span></footer>
+</div>
+<script>
+const ids=['price','down','months','balance','payment','indexRate','capital','returnRate','contribution','appreciation','buyCost','sellCost','condo','rent','autoPayment','includeRent','includeCosts','includeCondo'];
+const $=id=>document.getElementById(id);
+const num=id=>Math.max(0,Number($(id).value)||0);
+const rate=id=>(Number($(id).value)||0)/100;
+const money=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(Number.isFinite(v)?v:0);
+const pct=v=>new Intl.NumberFormat('pt-BR',{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
+const fmt=v=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(v);
+let last=null;
+function calc(){
+ const price=num('price'),down=num('down'),months=Math.max(1,Math.min(600,Math.round(num('months')||1)));
+ const balance=num('balance'),monthlyReturn=Number($('returnRate').value||0)/100, annualIndex=Number($('indexRate').value||0)/100;
+ const annualApp=Number($('appreciation').value||0)/100, buyCost=rate('buyCost'),sellCost=rate('sellCost');
+ const capital=num('capital'),contribution=num('contribution'),rent=num('rent'),condo=num('condo');
+ const auto=$('autoPayment').checked, useRent=$('includeRent').checked, useCosts=$('includeCosts').checked, useCondo=$('includeCondo').checked;
+ const initialPayment=auto?balance/months:num('payment');
+ const monthlyIndex=Math.pow(1+annualIndex,1/12)-1, monthlyApp=Math.pow(1+annualApp,1/12)-1;
+ let portfolio=capital, property=price, debt=balance, cumulativePayments=0, cumulativeRent=0, cumulativeCondo=0;
+ const rows=[{m:0,payment:0,property,portfolio,debt,diff:property-portfolio}];
+ const seriesBuy=[property],seriesInvest=[portfolio];
+ for(let m=1;m<=months;m++){
+   portfolio*=1+monthlyReturn;
+   portfolio+=contribution;
+   property*=1+monthlyApp;
+   // Indexed principal amortization: each month's principal share is indexed by the cumulative index.
+   const indexedPrincipal=initialPayment*Math.pow(1+monthlyIndex,m);
+   const installment=indexedPrincipal;
+   debt=Math.max(0,(balance-initialPayment*m)*Math.pow(1+monthlyIndex,m));
+   cumulativePayments+=installment;
+   if(useRent)cumulativeRent+=rent;
+   if(useCondo)cumulativeCondo+=condo;
+   seriesBuy.push(property);seriesInvest.push(portfolio);
+   if(m===1||m===3||m===6||m===12||m%12===0||m===months){
+     rows.push({m,payment:installment,property,portfolio,debt,diff:property-portfolio});
+   }
+ }
+ const transactionCosts=useCosts?(price*buyCost+property*sellCost):0;
+ const netProperty=property-transactionCosts-Math.max(0,debt);
+ const rentBenefit=useRent?cumulativeRent:0;
+ const condoCost=useCondo?cumulativeCondo:0;
+ const buyNet=netProperty+rentBenefit-condoCost;
+ const diff=buyNet-portfolio;
+ // Break-even annual appreciation: solve for property future value that equals portfolio + costs + debt - rent benefit + condo.
+ const target=portfolio+transactionCosts+Math.max(0,debt)-rentBenefit+condoCost;
+ const breakEven=price>0?Math.pow(Math.max(0,target)/price,12/months)-1:0;
+ const opportunity=capital*(Math.pow(1+monthlyReturn,months)-1);
+ const gains=portfolio-capital-contribution*months;
+ const investContrib=contribution*months;
+ last={price,down,months,balance,initialPayment,monthlyReturn,annualApp,property,portfolio,transactionCosts,netProperty,rentBenefit,condoCost,buyNet,diff,breakEven,opportunity,gains,investContrib,cumulativePayments,debt,rows,seriesBuy,seriesInvest};
+ render(last);
+}
+function render(d){
+ $('periodTag').textContent=`Horizonte: ${d.months} meses`;
+ $('mProperty').textContent=money(d.property);
+ $('mPropertyFoot').textContent=`Valorização acumulada: ${pct(d.property/d.price-1)}`;
+ $('mPortfolio').textContent=money(d.portfolio);
+ $('mOpportunity').textContent=money(d.opportunity);
+ $('mBreakEven').textContent=pct(d.breakEven);
+ $('buyFinal').textContent=money(d.buyNet);
+ $('buyMarket').textContent=money(d.property);
+ $('buyCosts').textContent=money(d.transactionCosts);
+ $('buyRent').textContent=money(d.rentBenefit);
+ $('buyPayments').textContent=money(d.cumulativePayments);
+ $('buyDebt').textContent=money(d.debt);
+ $('investFinal').textContent=money(d.portfolio);
+ $('investCapital').textContent=money(d.price===0?0:num('capital'));
+ $('investContrib').textContent=money(d.investContrib);
+ $('investGains').textContent=money(d.gains);
+ $('investRate').textContent=pct(d.monthlyReturn);
+ $('investTotal').textContent=money(d.portfolio);
+ const investWins=d.diff<0, abs=Math.abs(d.diff);
+ $('heroWinner').textContent=money(abs);
+ $('heroWinnerNote').textContent=investWins?'Investir gera mais patrimônio no cenário atual':'Comprar gera mais patrimônio no cenário atual';
+ $('heroWinner').style.color=investWins?'var(--blue)':'var(--cyan)';
+ $('rDifference').textContent=(d.diff>=0?'+ ':'− ')+money(abs);
+ $('rDifference').className='v '+(d.diff>=0?'positive':'negative');
+ $('rPercent').textContent=pct(abs/Math.max(1,Math.max(d.buyNet,d.portfolio)));
+ $('rBreak').textContent=pct(d.breakEven);
+ $('rRate').textContent=pct(d.monthlyReturn);
+ $('reportTitle').textContent=investWins?'No cenário atual, investir termina na frente.':'No cenário atual, comprar termina na frente.';
+ const winner=investWins?'a carteira de investimentos':'o imóvel';
+ $('reportIntro').textContent=`Projeção para ${d.months} meses, com taxa líquida de ${pct(d.monthlyReturn)} ao mês e valorização imobiliária de ${pct(d.annualApp)} ao ano.`;
+ let txt=`Ao final do período, o cenário de ${winner} apresenta uma vantagem estimada de ${money(abs)}. `;
+ txt+=`O imóvel chega a ${money(d.property)} de valor de mercado; após custos de transação${d.debt>0?' e saldo devedor':''}, o patrimônio imobiliário modelado é ${money(d.netProperty)}. `;
+ txt+=`A carteira financeira termina em ${money(d.portfolio)}, formada por ${money(num('capital'))} de capital inicial e ${money(d.investContrib)} em aportes, além dos rendimentos. `;
+ txt+=`O capital inicial poderia acumular ${money(d.opportunity)} em rendimentos ao longo do prazo — esse é o custo de oportunidade da entrada, não um valor que deve ser subtraído novamente da comparação. `;
+ txt+=`Para igualar o resultado financeiro, o imóvel precisaria valorizar aproximadamente ${pct(d.breakEven)} ao ano, mantidas as demais premissas.`;
+ if($('includeRent').checked)txt+=` O modelo adiciona ${money(d.rentBenefit)} de aluguel evitado ao cenário de compra.`;
+ if($('includeCondo').checked)txt+=` Também desconta ${money(d.condoCost)} de condomínio acumulado.`;
+ $('reportText').textContent=txt;
+ $('schedule').innerHTML=d.rows.map(r=>`<tr><td>${r.m}</td><td>${money(r.payment)}</td><td>${money(r.property)}</td><td>${money(r.portfolio)}</td><td>${money(r.debt)}</td><td class="${r.diff>=0?'positive':'negative'}">${r.diff>=0?'+':''}${money(r.diff)}</td></tr>`).join('');
+ drawChart(d);
+}
+function drawChart(d){
+ const svg=$('chart'),W=800,H=280,L=68,R=18,T=15,B=34,iw=W-L-R,ih=H-T-B;
+ const max=Math.max(...d.seriesBuy,...d.seriesInvest)*1.08,min=0;
+ const x=i=>L+(i/d.months)*iw,y=v=>T+ih-(v-min)/(max-min||1)*ih;
+ const path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ');
+ const area=a=>path(a)+` L${x(a.length-1)},${T+ih} L${L},${T+ih} Z`;
+ let grid='';
+ for(let j=0;j<=4;j++){let v=max*j/4, yy=y(v);grid+=`<line class="gridline" x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}"/><text x="${L-9}" y="${yy+4}" text-anchor="end">${(v/1000).toFixed(0)}k</text>`;}
+ let ticks=[0,Math.round(d.months/4),Math.round(d.months/2),Math.round(d.months*3/4),d.months].filter((v,i,a)=>a.indexOf(v)===i);
+ let labels=ticks.map(v=>`<text x="${x(v)}" y="${H-8}" text-anchor="middle">${v}</text>`).join('');
+ svg.innerHTML=`<defs><linearGradient id="gradA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#69e0d0"/><stop offset="1" stop-color="#69e0d0" stop-opacity="0"/></linearGradient><linearGradient id="gradB" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8da9ff"/><stop offset="1" stop-color="#8da9ff" stop-opacity="0"/></linearGradient></defs>${grid}<line class="axis" x1="${L}" y1="${T+ih}" x2="${W-R}" y2="${T+ih}"/><path class="area-a" d="${area(d.seriesBuy)}"/><path class="area-b" d="${area(d.seriesInvest)}"/><path class="line-a" d="${path(d.seriesBuy)}"/><path class="line-b" d="${path(d.seriesInvest)}"/>${labels}<text x="${W-R}" y="${H-8}" text-anchor="end">mês</text>`;
+}
+function csv(){
+ if(!last)return;
+ const rows=[['Mes','Parcela','Valor_imovel','Carteira_investida','Saldo_devedor','Diferenca']];
+ last.rows.forEach(r=>rows.push([r.m,r.payment.toFixed(2),r.property.toFixed(2),r.portfolio.toFixed(2),r.debt.toFixed(2),r.diff.toFixed(2)]));
+ const blob=new Blob(['\ufeff'+rows.map(r=>r.join(';')).join('\n')],{type:'text/csv;charset=utf-8;'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='relatorio_imovel_vs_investimento.csv';a.click();URL.revokeObjectURL(a.href);
+}
+function reset(){
+ const vals={price:450000,down:150000,months:44,balance:300000,payment:6818.18,indexRate:0,capital:150000,returnRate:1.1,contribution:6818.18,appreciation:8,buyCost:3,sellCost:5,condo:0,rent:0};
+ Object.entries(vals).forEach(([k,v])=>$(k).value=v);
+ $('autoPayment').checked=true;$('includeRent').checked=false;$('includeCosts').checked=true;$('includeCondo').checked=false;calc();
+}
+ids.forEach(id=>$(id).addEventListener('input',()=>{if(id==='balance'||id==='months'){if($('autoPayment').checked)$('payment').value=(num('balance')/Math.max(1,num('months'))).toFixed(2)}if(id==='payment'&&!$('autoPayment').checked){}if(id==='capital'){}calc();}));
+$('autoPayment').addEventListener('change',()=>{if($('autoPayment').checked)$('payment').value=(num('balance')/Math.max(1,num('months'))).toFixed(2);calc()});
+['includeRent','includeCosts','includeCondo'].forEach(id=>$(id).addEventListener('change',calc));
+$('resetBtn').addEventListener('click',reset);$('csvBtn').addEventListener('click',csv);$('printBtn').addEventListener('click',()=>window.print());
+calc();
+</script>
+</body></html>
