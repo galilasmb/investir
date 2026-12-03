@@ -60,6 +60,8 @@ button,input,select{font:inherit}.shell{max-width:1440px;margin:auto;padding:30p
         <div class="field"><label>Capital inicial investido <span class="hint">R$</span></label><div class="input-wrap"><span class="prefix">R$</span><input class="money" id="capital" type="number" min="0" step="1000" value="150000"></div></div>
         <div class="field"><label>Rentabilidade líquida mensal</label><div class="input-wrap"><input class="percent" id="returnRate" type="number" min="-99" max="100" step=".01" value="1.1"><span class="suffix">% a.m.</span></div><div class="hint">Informe a taxa já descontada de impostos e taxas.</div></div>
         <div class="field"><label>Aporte mensal no cenário de investimento <span class="hint">R$</span></label><div class="input-wrap"><span class="prefix">R$</span><input class="money" id="contribution" type="number" min="0" step="100" value="6818.18"></div><div class="hint">Por padrão, igual à parcela que deixaria de pagar.</div></div>
+        <div class="toggleline"><span>Vincular capital investido à entrada</span><input class="switch" id="linkCapital" type="checkbox" checked></div>
+        <div class="toggleline"><span>Vincular aporte mensal à parcela</span><input class="switch" id="linkContribution" type="checkbox" checked></div>
       </section>
 
       <section class="panel">
@@ -136,7 +138,7 @@ button,input,select{font:inherit}.shell{max-width:1440px;margin:auto;padding:30p
   <footer class="footer"><span>IMÓVEL × INVESTIMENTO · Simulador de cenários patrimoniais</span><span class="tag">Local • roda no seu navegador</span></footer>
 </div>
 <script>
-const ids=['price','down','months','balance','payment','indexRate','capital','returnRate','contribution','appreciation','buyCost','sellCost','condo','rent','autoPayment','includeRent','includeCosts','includeCondo'];
+const ids=['price','down','months','balance','payment','indexRate','capital','returnRate','contribution','appreciation','buyCost','sellCost','condo','rent','autoPayment','includeRent','includeCosts','includeCondo','linkCapital','linkContribution'];
 const $=id=>document.getElementById(id);
 const num=id=>Math.max(0,Number($(id).value)||0);
 const rate=id=>(Number($(id).value)||0)/100;
@@ -250,12 +252,52 @@ function csv(){
 function reset(){
  const vals={price:450000,down:150000,months:44,balance:300000,payment:6818.18,indexRate:0,capital:150000,returnRate:1.1,contribution:6818.18,appreciation:8,buyCost:3,sellCost:5,condo:0,rent:0};
  Object.entries(vals).forEach(([k,v])=>$(k).value=v);
- $('autoPayment').checked=true;$('includeRent').checked=false;$('includeCosts').checked=true;$('includeCondo').checked=false;calc();
+ $('autoPayment').checked=true;$('includeRent').checked=false;$('includeCosts').checked=true;$('includeCondo').checked=false;$('linkCapital').checked=true;$('linkContribution').checked=true;calc();
 }
-ids.forEach(id=>$(id).addEventListener('input',()=>{if(id==='balance'||id==='months'){if($('autoPayment').checked)$('payment').value=(num('balance')/Math.max(1,num('months'))).toFixed(2)}if(id==='payment'&&!$('autoPayment').checked){}if(id==='capital'){}calc();}));
-$('autoPayment').addEventListener('change',()=>{if($('autoPayment').checked)$('payment').value=(num('balance')/Math.max(1,num('months'))).toFixed(2);calc()});
-['includeRent','includeCosts','includeCondo'].forEach(id=>$(id).addEventListener('change',calc));
-$('resetBtn').addEventListener('click',reset);$('csvBtn').addEventListener('click',csv);$('printBtn').addEventListener('click',()=>window.print());
+// Atualização reativa: recalcula em digitação, colagem, setas e ao sair do campo.
+// Um único fluxo de atualização para TODOS os campos do painel.
+function syncDerivedFields(changedId){
+  // Preço e entrada determinam o saldo restante.
+  if(changedId==='price' || changedId==='down'){
+    $('balance').value=Math.max(0,num('price')-num('down')).toFixed(2);
+  }
+  // Capital inicial acompanha a entrada enquanto o vínculo estiver ativo.
+  if($('linkCapital').checked && ['price','down','linkCapital'].includes(changedId)){
+    $('capital').value=num('down').toFixed(2);
+  }
+  // Parcela calculada automaticamente a partir do saldo e do prazo.
+  if($('autoPayment').checked &&
+     ['price','down','balance','months','autoPayment'].includes(changedId)){
+    $('payment').value=(num('balance')/Math.max(1,Math.round(num('months')||1))).toFixed(2);
+  }
+  // Aporte mensal acompanha a parcela enquanto o vínculo estiver ativo.
+  if($('linkContribution').checked &&
+     ['price','down','balance','months','payment','autoPayment','linkContribution'].includes(changedId)){
+    $('contribution').value=num('payment').toFixed(2);
+  }
+  // Edição manual desativa apenas o vínculo correspondente.
+  if(changedId==='payment' && $('autoPayment').checked){
+    $('autoPayment').checked=false;
+    if($('linkContribution').checked) $('contribution').value=num('payment').toFixed(2);
+  }
+  if(changedId==='capital' && $('linkCapital').checked) $('linkCapital').checked=false;
+  if(changedId==='contribution' && $('linkContribution').checked) $('linkContribution').checked=false;
+}
+function updateAll(changedId){
+  syncDerivedFields(changedId);
+  calc();
+}
+// Todos os inputs numéricos e switches respondem tanto à digitação quanto
+// a colagem, setas do teclado, seleção e alteração confirmada.
+ids.forEach(id=>{
+  const el=$(id);
+  el.addEventListener('input',()=>updateAll(id));
+  el.addEventListener('change',()=>updateAll(id));
+});
+$('resetBtn').addEventListener('click',reset);
+$('csvBtn').addEventListener('click',csv);
+$('printBtn').addEventListener('click',()=>window.print());
+
 calc();
 </script>
 </body></html>
